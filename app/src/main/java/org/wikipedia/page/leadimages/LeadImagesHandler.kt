@@ -263,6 +263,10 @@ class LeadImagesHandler(private val parentFragment: PageFragment,
         }
     }
 
+    fun clearLeadImage() {
+        pageHeaderView.clearImage()
+    }
+
     fun loadLeadImage() {
         val url = leadImageUrl
         initDisplayDimensions()
