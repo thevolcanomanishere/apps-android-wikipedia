@@ -116,6 +116,10 @@ class PageHeaderView(context: Context, attrs: AttributeSet? = null) : LinearLayo
         }
     }
 
+    fun clearImage() {
+        binding.viewPageHeaderImage.setImageDrawable(null)
+    }
+
     // TODO: remove after the experiment
     private fun setDonationReminderCard() {
         if (!DonationReminderHelper.isEnabled && !DonationReminderHelper.hasActiveReminder) {

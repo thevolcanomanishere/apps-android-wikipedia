@@ -128,6 +128,9 @@ class PageFragmentLoadState(private var model: PageViewModel,
                     fragment.requireActivity().invalidateOptionsMenu()
                     fragment.callback()?.onPageUpdateProgressBar(true)
                     model.page = null
+                    // Clear the previous article's lead image immediately, so it isn't left
+                    // visible while we fetch the new page's summary and load its lead image.
+                    leadImagesHandler.clearLeadImage()
                     val delayLoadHtml = title.prefixedText.contains(":")
                     if (!delayLoadHtml) {
                         bridge.resetHtml(title)
